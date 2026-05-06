@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0B1733">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Sweet Vision — Real Estate Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏘️%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  /* Royal Estate palette */
+  --gold: #B8893E;            /* brass gold — prices, active states, brand */
+  --gold-light: #D4A85A;
+  --gold-deep: #8E6A2D;
+  --gold-dim: rgba(184,137,62,0.14);
+  --gold-border: rgba(184,137,62,0.28);
+  --ivory: #F5E6C8;           /* ivory cream — headings, premium accents */
+  --ivory-dim: rgba(245,230,200,0.08);
+  --bg: #0B1733;              /* deep royal navy */
+  --bg-deep: #07102A;          /* even deeper for gradients */
+  --surface: #152348;         /* royal blue card */
+  --surface-2: #1F2F5A;       /* lifted */
+  --surface-3: #2A3D6E;       /* deep highlight */
+  --text: #E8E4D8;            /* warm ivory white */
+  --text-muted: #8B95B0;      /* muted slate-blue */
+  --border: rgba(184,137,62,0.14);
+  --border-soft: rgba(245,230,200,0.08);
+  --success: #5CB85C;
+  --warning: #D4A017;
+  --danger: #C0392B;
+  --shadow-sm: 0 2px 10px rgba(0,0,0,0.45);
+  --shadow-md: 0 6px 28px rgba(0,0,0,0.55);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.65);
+  /* Aliases */
+  --primary: var(--gold);
+  --primary-light: var(--gold-light);
+  --accent: var(--gold-dim);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+input, select, textarea { font-family: inherit; }
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+  padding-bottom: 84px;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(160deg, var(--bg-deep) 0%, var(--bg) 100%);
+  color: var(--text);
+  padding: 22px 20px 26px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--gold-border);
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top right, rgba(184,137,62,0.10), transparent 60%);
+  pointer-events: none;
+}
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ivory);
+  letter-spacing: 0.4px;
+  position: relative;
+}
+.header h1 .brand-mark {
+  color: var(--gold);
+  font-size: 22px;
+}
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+  font-weight: 700;
+  font-size: 0.85em;
+  display: inline-flex;
+  align-items: baseline;
+}
+.brand-s {
+  font-style: italic;
+  color: var(--gold);
+  font-size: 1.28em;
+  display: inline-block;
+  margin-right: -0.05em;
+  text-shadow: 0 0 14px rgba(184,137,62,0.45);
+  line-height: 0.85;
+}
+.header .subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.3px;
+}
+
+/* Stats bar */
+.stats {
+  background: var(--surface);
+  margin: -16px 16px 0;
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position: relative;
+  z-index: 5;
+  border: 1px solid var(--gold-border);
+}
+.stat {
+  text-align: center;
+  padding: 0 4px;
+}
+.stat + .stat {
+  border-left: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-top: 4px;
+}
+
+/* Screens */
+main { padding: 16px; }
+.screen { display: none; }
+.screen.active { display: block; }
+.screen h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ivory);
+  letter-spacing: 0.4px;
+  position: relative;
+  padding-bottom: 8px;
+}
+.screen h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 36px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* View toggle (Group 1) */
+.view-toggle {
+  display: flex;
+  background: var(--surface-2);
+  border-radius: 24px;
+  padding: 3px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+.view-pill {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  transition: all 0.18s;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+.view-pill.active {
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(184,137,62,0.35);
+}
+
+/* Filter section (Group 2) */
+.filter-section {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 10px 10px 4px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+.filter-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.filter-chip {
+  padding: 5px 12px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--text-muted);
+}
+.filter-chip.active {
+  background: var(--gold-dim);
+  color: var(--gold);
+  border-color: var(--gold-border);
+  font-weight: 600;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  position: relative;
+  border: 1px solid var(--border);
+}
+.card:active { transform: scale(0.99); }
+.card:hover { box-shadow: var(--shadow-md); }
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.card-title {
+  font-weight: 600;
+  font-size: 15px;
+  flex: 1;
+  color: var(--ivory);
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-title .ico { vertical-align: 0; }
+.card-price {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 17px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+.card-meta {
+  color: var(--text-muted);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card-meta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.card-tags {
+  margin-top: 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.card-type-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  padding: 2px 8px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* Buyer card variant */
+.card.buyer-card {
+  border-left: 2px solid rgba(184,137,62,0.45);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.badge .ico { vertical-align: 0; }
+.badge-available { background: rgba(46,204,113,0.12); color: #2ECC71; border: 1px solid rgba(46,204,113,0.2); }
+.badge-active { background: rgba(184,137,62,0.14); color: var(--gold); border: 1px solid var(--gold-border); }
+.badge-under_negotiation { background: rgba(233,168,0,0.12); color: #E9A800; border: 1px solid rgba(233,168,0,0.2); }
+.badge-paused { background: rgba(233,168,0,0.12); color: #E9A800; border: 1px solid rgba(233,168,0,0.2); }
+.badge-closed { background: rgba(231,76,60,0.12); color: #E74C3C; border: 1px solid rgba(231,76,60,0.2); }
+.badge-network { background: rgba(155,89,182,0.12); color: #BB88E8; border: 1px solid rgba(155,89,182,0.2); }
+.badge-private { background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--border); }
+.badge-asset { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold-border); }
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+.empty .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+
+/* Tab bar */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--gold-border);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0));
+  z-index: 20;
+}
+.tab-bar-inner {
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  justify-content: space-around;
+  align-items: center;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 6px 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+.tab.active { color: var(--gold); }
+.tab.add-tab { position: relative; }
+.tab.add-tab .tab-icon {
+  background: linear-gradient(140deg, var(--gold-light), var(--gold));
+  color: var(--bg);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 4px 16px rgba(184,137,62,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
+  margin-bottom: 1px;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.tab.add-tab:active .tab-icon { box-shadow: 0 2px 8px rgba(184,137,62,0.3); transform: scale(0.96); }
+.tab-icon { font-size: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 3px; height: 24px; }
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  align-items: flex-end;
+  animation: fadeIn 0.2s;
+  backdrop-filter: blur(4px);
+}
+.modal.open { display: flex; }
+.modal-content {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  padding: 16px 20px 32px;
+  max-height: 92vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s;
+  border-top: 1px solid var(--gold-border);
+}
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp { from { transform: translateY(100%) } to { transform: translateY(0) } }
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ivory);
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.close-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* Detail view */
+.detail-section { margin-bottom: 20px; }
+.detail-section h4 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.detail-item {
+  background: var(--surface-2);
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.detail-item-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+.detail-item-value {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+.detail-notes {
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--text);
+  font-style: italic;
+  line-height: 1.6;
+}
+.detail-hero { margin-bottom: 16px; }
+.detail-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--ivory);
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.detail-hero-sub { color: var(--text-muted); font-size: 14px; }
+.detail-hero-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 12px 0;
+}
+
+/* Buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(140deg, var(--gold-light), var(--gold));
+  color: var(--bg);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 10px;
+  text-align: center;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 14px rgba(184,137,62,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+}
+.btn-success {
+  background: #25d366;
+  color: white;
+}
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btn-row .btn { margin-top: 0; }
+
+/* Forms */
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid rgba(184,137,62,0.45);
+  outline-offset: -1px;
+  border-color: var(--gold-border);
+}
+.field select option { background: var(--surface-2); color: var(--text); }
+.field-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 8px;
+}
+.field-row-equal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.checkbox-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.checkbox-chip {
+  padding: 6px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-muted);
+}
+.checkbox-chip.active {
+  background: var(--gold-dim);
+  color: var(--gold);
+  border-color: var(--gold-border);
+}
+
+/* Match card */
+.match-card {
+  background: var(--surface-2);
+  border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.match-score-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--bg);
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.match-reasons {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.match-reasons li { margin: 2px 0; list-style: none; }
+
+/* Add menu */
+.add-options { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+.add-option {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.add-option:active { background: var(--gold-dim); border-color: var(--gold-border); }
+.add-option-icon {
+  font-size: 28px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-dim);
+  border-radius: 12px;
+  border: 1px solid var(--gold-border);
+}
+.add-option-text { flex: 1; }
+.add-option-title { font-weight: 700; font-size: 15px; color: var(--text); }
+.add-option-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.add-option > div:last-child { color: var(--text-muted); font-size: 18px; }
+
+/* About / More page */
+.about-card {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+.about-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  margin-bottom: 10px;
+  color: var(--ivory);
+  letter-spacing: 0.3px;
+}
+.about-card p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+.demo-banner {
+  background: rgba(184,137,62,0.12);
+  color: var(--gold);
+  padding: 10px 16px;
+  font-size: 12px;
+  text-align: center;
+  font-weight: 600;
+  border-bottom: 1px solid var(--gold-border);
+  letter-spacing: 0.2px;
+}
+
+/* SVG icons */
+.ico {
+  display: inline-block;
+  vertical-align: -3px;
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+.ico-gold { color: var(--gold); }
+.ico-ivory { color: var(--ivory); }
+.ico-muted { color: var(--text-muted); }
+.icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Playbook — More tab pitch deck */
+.pitch-hero {
+  background: linear-gradient(135deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--gold-border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.pitch-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top right, rgba(184,137,62,0.15), transparent 60%);
+  pointer-events: none;
+}
+.pitch-hero-mark {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 30px;
+  margin-bottom: 4px;
+  line-height: 1;
+  position: relative;
+}
+.pitch-hero h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: var(--ivory);
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+  position: relative;
+}
+.pitch-hero p {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  position: relative;
+}
+.pitch-hero p + p { margin-top: 10px; }
+.pitch-hero p strong { color: var(--ivory); font-weight: 600; }
+.pitch-hero p em { color: var(--gold); font-style: normal; }
+
+.playbook-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.playbook-card[open] {
+  border-color: var(--gold-border);
+}
+.playbook-card summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.playbook-card summary::-webkit-details-marker { display: none; }
+.pb-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.pb-title { flex: 1; min-width: 0; }
+.pb-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ivory);
+  letter-spacing: 0.2px;
+}
+.pb-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-style: italic;
+}
+.pb-chev {
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.playbook-card[open] .pb-chev {
+  transform: rotate(90deg);
+  color: var(--gold);
+}
+
+.pb-body {
+  padding: 4px 14px 14px;
+  border-top: 1px solid var(--border);
+}
+.pb-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.55;
+  border-bottom: 1px dashed var(--border);
+}
+.pb-row:last-child { border-bottom: none; }
+.pb-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 58px;
+  height: 22px;
+  margin-top: 1px;
+}
+.pb-tag-now { background: rgba(92,184,92,0.14); color: #5CB85C; border: 1px solid rgba(92,184,92,0.30); }
+.pb-tag-mkt { background: rgba(155,125,184,0.14); color: #BB88E8; border: 1px solid rgba(155,125,184,0.30); }
+.pb-tag-next { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold-border); }
+.pb-tag-cost { background: rgba(212,160,23,0.12); color: var(--warning); border: 1px solid rgba(212,160,23,0.25); }
+.pb-tag-rev { background: rgba(184,137,62,0.20); color: var(--ivory); border: 1px solid var(--gold-border); }
+.pb-tag-fld { background: rgba(120,150,200,0.12); color: #9FB3D9; border: 1px solid rgba(120,150,200,0.28); white-space: nowrap; }
+
+/* Roadmap */
+.roadmap-card {
+  background: linear-gradient(135deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--gold-border);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0 10px;
+}
+.roadmap-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--ivory);
+  font-size: 17px;
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+.roadmap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.roadmap-table th,
+.roadmap-table td {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+.roadmap-table th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.roadmap-table tr:last-child td {
+  border-bottom: none;
+  font-weight: 700;
+  color: var(--gold);
+}
+.roadmap-table tr:last-child td:first-child {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+}
+
+/* Closer pitch */
+.pitch-closer {
+  background: linear-gradient(135deg, rgba(184,137,62,0.14), rgba(245,230,200,0.06));
+  border: 1px solid var(--gold-border);
+  border-radius: 14px;
+  padding: 20px 18px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.pitch-closer h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 20px;
+  margin-bottom: 10px;
+  letter-spacing: 0.4px;
+}
+.pitch-closer p {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.65;
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="demo-banner">✦ Demo — sample Bangalore data. Add your own properties & buyers!</div>
+
+  <header class="header">
+    <h1><span class="brand-mark">✦</span> <span class="brand-name"><span class="brand-s">S</span>weet Vi<span class="brand-s">s</span>ion</span></h1>
+    <div class="subtitle">Where every estate finds its home</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat" onclick="navigateToTab('properties')" style="cursor:pointer;">
+      <div class="stat-num" id="stat-properties">0</div>
+      <div class="stat-label">Market</div>
+    </div>
+    <div class="stat" onclick="navigateToTab('buyers')" style="cursor:pointer;">
+      <div class="stat-num" id="stat-buyers">0</div>
+      <div class="stat-label">Buyers</div>
+    </div>
+    <div class="stat" onclick="navigateToTab('sellers')" style="cursor:pointer;">
+      <div class="stat-num" id="stat-sellers">0</div>
+      <div class="stat-label">Sellers</div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Properties screen -->
+    <div class="screen active" id="screen-properties">
+      <h2>Properties</h2>
+
+      <!-- Group 1: View toggle -->
+      <div class="view-toggle" id="property-view-toggle">
+        <button class="view-pill" data-view="sellers">Sellers</button>
+        <button class="view-pill active" data-view="all">All</button>
+        <button class="view-pill" data-view="buyers">Buyers</button>
+      </div>
+
+      <!-- Group 2: Attribute filters -->
+      <div class="filter-section">
+        <div class="filter-label">Type</div>
+        <div class="filter-bar" id="property-type-filter">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="apartment">Apartments</button>
+          <button class="filter-chip" data-filter="plot">Plots</button>
+          <button class="filter-chip" data-filter="agricultural_land">Agricultural</button>
+          <button class="filter-chip" data-filter="commercial">Commercial</button>
+        </div>
+        <div class="filter-label">Budget</div>
+        <div class="filter-bar" id="property-budget-filter">
+          <button class="filter-chip active" data-budget="all">Any</button>
+          <button class="filter-chip" data-budget="lt30">&lt;₹30L</button>
+          <button class="filter-chip" data-budget="30-60">₹30–60L</button>
+          <button class="filter-chip" data-budget="60-100">₹60L–1Cr</button>
+          <button class="filter-chip" data-budget="gt100">&gt;₹1Cr</button>
+        </div>
+      </div>
+
+      <div id="properties-list"></div>
+    </div>
+
+    <!-- Buyers screen -->
+    <div class="screen" id="screen-buyers">
+      <h2>Buyers</h2>
+
+      <!-- Group 1: Status toggle -->
+      <div class="view-toggle" id="buyer-status-toggle">
+        <button class="view-pill active" data-bstatus="active">Active</button>
+        <button class="view-pill" data-bstatus="all">All</button>
+        <button class="view-pill" data-bstatus="closed">Closed</button>
+      </div>
+
+      <!-- Group 2: Attribute filters -->
+      <div class="filter-section">
+        <div class="filter-label">Looking For</div>
+        <div class="filter-bar" id="buyer-type-filter">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="apartment">Apartment</button>
+          <button class="filter-chip" data-filter="plot">Plot</button>
+          <button class="filter-chip" data-filter="agricultural_land">Agricultural</button>
+          <button class="filter-chip" data-filter="commercial">Commercial</button>
+        </div>
+        <div class="filter-label">Budget</div>
+        <div class="filter-bar" id="buyer-budget-filter">
+          <button class="filter-chip active" data-budget="all">Any</button>
+          <button class="filter-chip" data-budget="lt30">&lt;₹30L</button>
+          <button class="filter-chip" data-budget="30-60">₹30–60L</button>
+          <button class="filter-chip" data-budget="60-100">₹60L–1Cr</button>
+          <button class="filter-chip" data-budget="gt100">&gt;₹1Cr</button>
+        </div>
+      </div>
+
+      <div id="buyers-list"></div>
+    </div>
+
+    <!-- Sellers screen -->
+    <div class="screen" id="screen-sellers">
+      <h2>Sellers</h2>
+
+      <!-- Group 1: Listing activity toggle -->
+      <div class="view-toggle" id="seller-view-toggle">
+        <button class="view-pill active" data-sview="has_listings">Active</button>
+        <button class="view-pill" data-sview="all">All</button>
+        <button class="view-pill" data-sview="no_listings">Closed</button>
+      </div>
+
+      <!-- Group 2: Attribute filters -->
+      <div class="filter-section">
+        <div class="filter-label">Property Type</div>
+        <div class="filter-bar" id="seller-type-filter">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="apartment">Apartment</button>
+          <button class="filter-chip" data-filter="plot">Plot</button>
+          <button class="filter-chip" data-filter="agricultural_land">Agricultural</button>
+          <button class="filter-chip" data-filter="commercial">Commercial</button>
+        </div>
+        <div class="filter-label">Listing Status</div>
+        <div class="filter-bar" id="seller-listing-status-filter">
+          <button class="filter-chip active" data-lstatus="all">All</button>
+          <button class="filter-chip" data-lstatus="available">Available</button>
+          <button class="filter-chip" data-lstatus="under_negotiation">Under Neg.</button>
+        </div>
+      </div>
+
+      <div id="sellers-list"></div>
+    </div>
+
+    <!-- More screen -->
+    <div class="screen" id="screen-more">
+      <h2>The Playbook</h2>
+
+      <div class="pitch-hero">
+        <div class="pitch-hero-mark">✦</div>
+        <h3>Why Sweet Vision exists</h3>
+        <p>Every broker we know loses a deal at least once a week — not from lack of effort, but from lack of memory. A buyer calls asking for a 3BHK in Anna Nagar, and somewhere in your phone, in a notebook, in last week's chat, you have the perfect match. By the time you find it, they've called the next broker. That's the gap <em>Sweet Vision</em> was built to close.</p>
+        <p>Here's the twist — the same thing that feels overwhelming (too many leads, too many properties, too many follow-ups) is actually our biggest <strong>advantage</strong>. Every contact, every site visit, every detail you've ever logged is fuel. Sweet Vision turns all of it into instant matches, so the next time a buyer calls, you're not searching — you're <strong>answering in seconds</strong>.</p>
+        <p>What you're seeing today is <strong>Phase 1</strong> — the foundation. Inventory, leads, owners, and a matching engine that surfaces the right fit the moment you need it. Tap any card below to see what each piece does and the business problem it solves. Keep scrolling for the roadmap of what's coming in <strong>Phase 2</strong>.</p>
+      </div>
+
+      <details class="playbook-card">
+        <summary>
+          <div class="pb-icon" id="pb-i-1"></div>
+          <div class="pb-title">
+            <div class="pb-name">Market dashboard</div>
+            <div class="pb-sub">The 3 numbers up top</div>
+          </div>
+          <div class="pb-chev" id="pb-c-1"></div>
+        </summary>
+        <div class="pb-body">
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Market Activity</span><span>Total deals in motion (available properties + active buyers combined). One glance tells you if business is alive or slowing.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Active Buyers</span><span>Leads currently looking. Shows demand by count and what they want.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Sellers</span><span>Unique owners with active listings. Shows your real working inventory at a glance.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-cost">Effort</span><span>~4 hours</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-next">Phase 2</span><span>Real-time match alerts. Pipeline value visible at any moment. Predictive scoring of which deals are closest to closing.</span></div>
+        </div>
+      </details>
+
+      <details class="playbook-card">
+        <summary>
+          <div class="pb-icon" id="pb-i-2"></div>
+          <div class="pb-title">
+            <div class="pb-name">Properties screen</div>
+            <div class="pb-sub">All inventory + filters</div>
+          </div>
+          <div class="pb-chev" id="pb-c-2"></div>
+        </summary>
+        <div class="pb-body">
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">View toggle</span><span>Sellers / All / Buyers — flip the same screen to see seller listings, buyer wishlists, or both at once.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Asset class</span><span>Apartment, Plot, Agricultural, Commercial — narrow inventory to one type instantly.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Budget bands</span><span>&lt;30L, 30–60L, 60L–1Cr, &gt;1Cr — slice by price range to match buyer queries fast.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Status</span><span>Available / Under Negotiation — know what's truly free vs already engaged.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Visibility</span><span>Private / Network — control which listings stay yours and which can be discovered by other agents.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-cost">Effort</span><span>~8 hours</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-next">Phase 2</span><span>Map view for spatial search. Photos uploaded straight from the phone. Cross-broker network search — when you don't have it, someone in the pool does.</span></div>
+        </div>
+      </details>
+
+      <details class="playbook-card">
+        <summary>
+          <div class="pb-icon" id="pb-i-3"></div>
+          <div class="pb-title">
+            <div class="pb-name">Buyers screen</div>
+            <div class="pb-sub">Track every lead</div>
+          </div>
+          <div class="pb-chev" id="pb-c-3"></div>
+        </summary>
+        <div class="pb-body">
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Status pills</span><span>Active / All / Closed — see who's live, the full history, or who's done.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Asset class filter</span><span>Narrow to plot buyers, apartment buyers, agricultural, commercial — focus on one segment at a time.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Budget bands</span><span>See how money concentrates by range — tells you which budget tier to source for.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Looking-for + Budget + Localities</span><span>Captured per buyer — exactly what each lead wants, where, and at what price.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Must-haves + Timeline</span><span>Non-negotiables (DTCP, East-facing, A khata, etc.) and urgency — drives the matching score.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-cost">Effort</span><span>~6 hours</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-next">Phase 2</span><span>Auto-match alerts when a new property fits an old buyer. Daily nudges so no buyer goes cold. Network search across other brokers' inventory anonymously.</span></div>
+        </div>
+      </details>
+
+      <details class="playbook-card">
+        <summary>
+          <div class="pb-icon" id="pb-i-4"></div>
+          <div class="pb-title">
+            <div class="pb-name">Sellers screen</div>
+            <div class="pb-sub">Owner relationships</div>
+          </div>
+          <div class="pb-chev" id="pb-c-4"></div>
+        </summary>
+        <div class="pb-body">
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Listing count</span><span>Has listings / All / No listings — group sellers by how active they are.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Asset class filter</span><span>See sellers by what they own — plot specialists, apartment owners, etc.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Property status</span><span>Available / Under Negotiation / All — see which sellers have engaged inventory right now.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Phone grouping</span><span>Owners auto-clustered by phone — all their listings on one card, easy to call back.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-cost">Effort</span><span>~5 hours</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-next">Phase 2</span><span>Self-serve owner portal. Property performance tracking (hot vs stuck). Auto-alerts for stale listings with repricing suggestions.</span></div>
+        </div>
+      </details>
+
+      <details class="playbook-card">
+        <summary>
+          <div class="pb-icon" id="pb-i-5"></div>
+          <div class="pb-title">
+            <div class="pb-name">Add flow (single tap)</div>
+            <div class="pb-sub">Seller / Buyer toggle</div>
+          </div>
+          <div class="pb-chev" id="pb-c-5"></div>
+        </summary>
+        <div class="pb-body">
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Role toggle</span><span>Seller's Listing / Buyer's Wishlist — same form, different intent. Switch on the fly.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Common fields</span><span>Asset type, location, price/budget, area — captured the same way for both roles.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Seller-only</span><span>Photos, owner contact — the listing's identity.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Buyer-only</span><span>Must-haves, timeline — the buyer's intent.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Mandatory vs optional</span><span>Currently only Asset Class, Listing Type and Phone are required — rest are optional so you can capture quickly with whatever you have. We'll tune which fields become mandatory based on real broker workflows once we test in the field.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-cost">Effort</span><span>~4 hours</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-next">Phase 2</span><span>Voice entry — "3 BHK Adyar, 1.2 crore" and done. Photo OCR for site notes. WhatsApp paste-to-listing.</span></div>
+        </div>
+      </details>
+
+      <details class="playbook-card">
+        <summary>
+          <div class="pb-icon" id="pb-i-6"></div>
+          <div class="pb-title">
+            <div class="pb-name">Matching engine</div>
+            <div class="pb-sub">Scoring + ranking</div>
+          </div>
+          <div class="pb-chev" id="pb-c-6"></div>
+        </summary>
+        <div class="pb-body">
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Asset type — 3 pts</span><span>Exact-type match weighted highest — apartment buyer doesn't see plots.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Budget — 2 pts</span><span>Within ±5% of buyer's range — close enough to negotiate.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Location — 2 pts</span><span>Locality must be in buyer's preferred list — geography matters.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Criteria — 1 pt each</span><span>Facing, khata, approval, furnishing, amenities — every must-have adds a point.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Final score ranking</span><span>Top match floats to the top, weakest at the bottom — strongest fit always first.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-cost">Effort</span><span>~10 hours</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-next">Phase 2</span><span>Engine learns from closed deals — which kinds of matches actually convert. Network-wide match search across all brokers' inventory.</span></div>
+        </div>
+      </details>
+
+      <details class="playbook-card">
+        <summary>
+          <div class="pb-icon" id="pb-i-7"></div>
+          <div class="pb-title">
+            <div class="pb-name">Privacy &amp; Network</div>
+            <div class="pb-sub">Co-broking foundation</div>
+          </div>
+          <div class="pb-chev" id="pb-c-7"></div>
+        </summary>
+        <div class="pb-body">
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Visibility flag</span><span>Private / Network — control which listings stay yours and which can be discovered.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Buyer anonymity</span><span>Buyer name and phone never shared — only the requirement is visible to others.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Buyer summary</span><span>"3BHK / ₹50L / Whitefield" is what others see — enough to match, never enough to poach.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-fld">Co-broking request</span><span>Identity unlocks only when both agents agree — trust by design.</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-cost">Effort</span><span>~12 hours</span></div>
+          <div class="pb-row"><span class="pb-tag pb-tag-next">Phase 2</span><span>Invite-only verified network (RERA-checked). Auto-split commission on close. Trust built into the system, no awkward "who gets what" calls.</span></div>
+        </div>
+      </details>
+
+      <div class="roadmap-card">
+        <h3>Phase 1 cost</h3>
+        <table class="roadmap-table">
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>When</th>
+              <th>Cost</th>
+              <th>What it unlocks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Phase 1 — Today</td>
+              <td>Right now</td>
+              <td>~49 hrs <span style="color:var(--text-muted); font-size:12px;">($490 @ $10/hr)</span></td>
+              <td>Working POC to validate the broker's daily flow</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pitch-closer">
+        <h3>The bottom line</h3>
+        <p>This is a <strong>POC</strong> — a proof of concept. The plan you're seeing today is the <em>initial</em> plan, built to validate that this actually works for a broker's day. Going forward, <strong>Ram and I will work together as a team</strong> to refine and build on what we learn.</p>
+      </div>
+
+      <div class="about-card">
+        <button class="btn btn-secondary" onclick="resetDemo()" style="gap:8px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg> Reset demo data</button>
+      </div>
+
+      <div class="about-card" style="text-align: center; color: var(--text-muted); font-size: 13px;">
+        <p style="color:var(--gold); font-family:'Playfair Display',serif; font-size:15px;">Built for brokers who think in crores, not commissions.</p>
+        <p style="margin-top: 4px;">All data stays in your browser.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tab bar -->
+  <nav class="tab-bar">
+    <div class="tab-bar-inner">
+      <button class="tab active" data-screen="properties">
+        <div class="tab-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
+        Properties
+      </button>
+      <button class="tab" data-screen="buyers">
+        <div class="tab-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        Buyers
+      </button>
+      <button class="tab add-tab" id="add-btn" aria-label="Add">
+        <div class="tab-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></div>
+      </button>
+      <button class="tab" data-screen="sellers">
+        <div class="tab-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        Sellers
+      </button>
+      <button class="tab" data-screen="more">
+        <div class="tab-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></div>
+        More
+      </button>
+    </div>
+  </nav>
+
+  <!-- Detail modal -->
+  <div class="modal" id="modal-detail">
+    <div class="modal-content">
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Form modal -->
+  <div class="modal" id="modal-form">
+    <div class="modal-content">
+      <div id="form-content"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ========== SAMPLE DATA ==========
+const SAMPLE_PROPERTIES = [
+  {
+    id: 'p1', asset_class: 'apartment', listing_type: 'sale',
+    owner: 'Mr Naidu', phone: '+919876543210',
+    locality: 'HSR Layout', address: '5th Sector, near Agara Lake',
+    price: 4500000, bhk: 3, area: 1450, super_builtup: 1700,
+    floor: 4, total_floors: 8, furnishing: 'semi', age: 5,
+    facing: 'E', amenities: ['parking', 'lift', 'power_backup', 'gated'],
+    status: 'available', visibility: 'network',
+    notes: 'Spacious 3BHK with park view. East-facing, vastu compliant.',
+  },
+  {
+    id: 'p2', asset_class: 'plot', listing_type: 'sale',
+    owner: 'Karthik R', phone: '+919812345678',
+    locality: 'Sarjapur Road', address: 'Off Sarjapur main road, near Wipro',
+    price: 9000000, area_sqft: 1200, plot_unit: 'sqft', dimensions: '30x40',
+    facing: 'E', approval: 'DTCP', khata: 'A',
+    title_status: 'clear', survey_number: 'SY-45/2',
+    status: 'available', visibility: 'network',
+    notes: 'DTCP approved East-facing corner plot. Title clear. Ready for registration.',
+  },
+  {
+    id: 'p3', asset_class: 'independent_house', listing_type: 'rent',
+    owner: 'Mrs Mehta', phone: '+919900112233',
+    locality: 'Whitefield', address: 'Prestige Lakeside Habitat',
+    price: 55000, bhk: 3, area: 1800, super_builtup: 2000,
+    floor: 1, total_floors: 2, furnishing: 'fully', age: 8,
+    facing: 'N', amenities: ['parking', 'gym', 'pool', 'gated'],
+    status: 'available', visibility: 'private',
+    notes: '3BHK fully furnished villa. Tenant should be vegetarian and family.',
+  },
+  {
+    id: 'p4', asset_class: 'agricultural_land', listing_type: 'sale',
+    owner: 'Krishnappa', phone: '+919844556677',
+    locality: 'Doddaballapur', address: 'Off Doddaballapur road, 5km from highway',
+    price: 15000000, area_sqft: 5, plot_unit: 'acres',
+    facing: 'N', approval: 'gram_panchayat', khata: 'NA',
+    water_source: 'borewell', soil_type: 'red loam',
+    conversion_status: 'unconverted', distance_to_road_km: 1.2,
+    status: 'available', visibility: 'network',
+    notes: '5 acres with borewell. Ideal for farmhouse or weekend home. Owner motivated to sell.',
+  },
+  {
+    id: 'p5', asset_class: 'commercial', listing_type: 'rent',
+    owner: 'Mr Iyer', phone: '+919765432109',
+    locality: 'Indiranagar', address: '100 Ft Road, near CMH Road',
+    price: 180000, super_builtup: 2800, area: 2400,
+    floor: 2, total_floors: 3, furnishing: 'unfurnished', age: 12,
+    parking_ratio: '3:1', oc_status: true, cc_status: true,
+    suitable_for: ['office', 'retail'],
+    status: 'available', visibility: 'network',
+    notes: '2nd floor commercial. Ready for fit-out. OC + CC available. High visibility location.',
+  },
+  {
+    id: 'p6', asset_class: 'plot', listing_type: 'sale',
+    owner: 'Ramesh Babu', phone: '+919823344556',
+    locality: 'Devanahalli', address: 'Near KIA airport',
+    price: 5400000, area_sqft: 30, plot_unit: 'cents', dimensions: '40x80',
+    facing: 'N', approval: 'BMRDA', khata: 'A',
+    title_status: 'clear',
+    status: 'available', visibility: 'network',
+    notes: 'BMRDA approved 30 cents (~13,000 sqft). Near upcoming metro extension. Investment grade.',
+  },
+];
+
+const SAMPLE_BUYERS = [
+  {
+    id: 'b1', name: 'Mr Reddy', phone: '+919876123456',
+    looking_for_asset_class: 'plot', looking_for: 'sale',
+    area_min: 2400, area_max: 3600, area_unit: 'sqft',
+    budget_min: 18000000, budget_max: 28000000,
+    localities: ['Sarjapur Road', 'Devanahalli'],
+    rate_min: 6000, rate_max: 8000, rate_unit: 'per_sqft',
+    must_haves: ['DTCP approved', 'A khata', 'East facing'],
+    timeline: '1_month', status: 'active',
+    notes: 'Wants vastu compliant plot. Has loan pre-approved.',
+  },
+  {
+    id: 'b2', name: 'Mrs Iyer', phone: '+919870098765',
+    looking_for_asset_class: 'apartment', looking_for: 'sale',
+    bhk: 3,
+    budget_min: 12000000, budget_max: 15000000,
+    localities: ['Whitefield', 'Marathahalli', 'HSR Layout'],
+    must_haves: ['parking', 'gated', 'lift'],
+    timeline: 'immediate', status: 'active',
+    notes: 'Has loan pre-approved from HDFC. Ready to move.',
+  },
+  {
+    id: 'b3', name: 'Mr Sharma', phone: '+919812890123',
+    looking_for_asset_class: 'apartment', looking_for: 'rent',
+    bhk: 2,
+    budget_min: 25000, budget_max: 35000,
+    localities: ['HSR Layout', 'BTM Layout', 'Koramangala'],
+    must_haves: ['parking', 'semi-furnished'],
+    timeline: 'immediate', status: 'active',
+    notes: 'Pet owner - needs dog-friendly building.',
+  },
+  {
+    id: 'b4', name: 'Mr Patel', phone: '+919823456789',
+    looking_for_asset_class: 'agricultural_land', looking_for: 'sale',
+    area_min: 3, area_max: 8, area_unit: 'acres',
+    budget_min: 10000000, budget_max: 20000000,
+    localities: ['Doddaballapur', 'Devanahalli'],
+    must_haves: ['borewell', 'road access'],
+    timeline: '3_months', status: 'active',
+    notes: 'For farmhouse. Flexible on size if location is good.',
+  },
+  {
+    id: 'b5', name: 'Ms Khan', phone: '+919900887766',
+    looking_for_asset_class: 'commercial', looking_for: 'rent',
+    budget_min: 150000, budget_max: 250000,
+    localities: ['Indiranagar', 'Koramangala', 'MG Road'],
+    must_haves: ['parking', 'OC certificate'],
+    timeline: '1_month', status: 'active',
+    notes: 'Setting up boutique store. Needs ground or 1st floor.',
+  },
+];
+
+// ========== STORAGE (resilient to sandboxed/blocked localStorage) ==========
+let _localStorageAvailable = true;
+try {
+  localStorage.setItem('__test', '1');
+  localStorage.removeItem('__test');
+} catch (e) {
+  _localStorageAvailable = false;
+}
+
+const _memStore = { sweetson_properties: null, sweetson_buyers: null };
+
+function _safeGet(key) {
+  if (_localStorageAvailable) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  return _memStore[key];
+}
+function _safeSet(key, value) {
+  if (_localStorageAvailable) {
+    try { localStorage.setItem(key, value); return; } catch (e) {}
+  }
+  _memStore[key] = value;
+}
+function _safeRemove(key) {
+  if (_localStorageAvailable) {
+    try { localStorage.removeItem(key); return; } catch (e) {}
+  }
+  _memStore[key] = null;
+}
+
+const Storage = {
+  getProperties() {
+    try {
+      const stored = _safeGet('sweetson_properties');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return SAMPLE_PROPERTIES.slice();
+  },
+  saveProperties(props) { _safeSet('sweetson_properties', JSON.stringify(props)); },
+  getBuyers() {
+    try {
+      const stored = _safeGet('sweetson_buyers');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return SAMPLE_BUYERS.slice();
+  },
+  saveBuyers(buyers) { _safeSet('sweetson_buyers', JSON.stringify(buyers)); },
+  reset() {
+    if (confirm('Reset to sample data? Anything you added will be lost.')) {
+      _safeRemove('sweetson_properties');
+      _safeRemove('sweetson_buyers');
+      location.reload();
+    }
+  }
+};
+
+function resetDemo() { Storage.reset(); }
+
+// ========== HELPERS ==========
+function formatPrice(rupees, isRent) {
+  if (!rupees) return '—';
+  let str;
+  if (rupees >= 10000000) str = `₹${(rupees/10000000).toFixed(2)} Cr`;
+  else if (rupees >= 100000) str = `₹${(rupees/100000).toFixed(1)} L`;
+  else if (rupees >= 1000) str = `₹${(rupees/1000).toFixed(0)}k`;
+  else str = `₹${rupees}`;
+  return isRent ? str + '/mo' : str;
+}
+
+const UNIT_TO_SQFT = { sqft: 1, sqyd: 9, cents: 435.6, gunta: 1089, acres: 43560, ground: 2400, ankanam: 72 };
+function toSqft(value, unit) { return value * (UNIT_TO_SQFT[unit] || 1); }
+
+function getAssetClassLabel(ac) {
+  return ({ apartment: 'Apartment', independent_house: 'House', villa: 'Villa', plot: 'Plot', agricultural_land: 'Agricultural', commercial: 'Commercial' }[ac] || ac);
+}
+function getAssetIcon(ac, size) {
+  return icon(getAssetIconName(ac), size || 18, { cls: 'ico-gold' });
+}
+
+function matchesBudget(price, key) {
+  if (key === 'all' || !price) return true;
+  if (key === 'lt30') return price < 3000000;
+  if (key === '30-60') return price >= 3000000 && price <= 6000000;
+  if (key === '60-100') return price >= 6000000 && price <= 10000000;
+  if (key === 'gt100') return price > 10000000;
+  return true;
+}
+
+// ========== ICON LIBRARY (Lucide-style inline SVG) ==========
+const ICONS = {
+  building: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
+  'building-2': '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+  home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  'land-plot': '<rect width="18" height="18" x="3" y="3" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>',
+  'tree-pine': '<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-1a1 1 0 0 1-.8-1.7L8 9h-1a1 1 0 0 1-.8-1.7L12 2l5.8 5.3a1 1 0 0 1-.8 1.7h-1l2.8 3.3a1 1 0 0 1-.8 1.7H17Z"/><path d="M12 22v-3"/>',
+  store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>',
+  'map-pin': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  'settings-2': '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+  'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+  key: '<path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  'check-circle': '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'
+};
+
+function icon(name, size, opts) {
+  size = size || 18;
+  opts = opts || {};
+  const stroke = opts.stroke || 2;
+  const cls = opts.cls ? ' ' + opts.cls : '';
+  const path = ICONS[name] || '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" class="ico${cls}">${path}</svg>`;
+}
+
+// Map asset_class -> icon name
+function getAssetIconName(ac) {
+  return ({
+    apartment: 'building',
+    independent_house: 'home',
+    villa: 'home',
+    plot: 'land-plot',
+    agricultural_land: 'tree-pine',
+    commercial: 'store'
+  }[ac] || 'home');
+}
+
+// ========== MATCHING ENGINE ==========
+function findMatches(buyer, properties) {
+  return properties
+    .filter(p => p.status === 'available'
+      && p.asset_class === buyer.looking_for_asset_class
+      && p.listing_type === buyer.looking_for)
+    .map(p => {
+      let score = 0;
+      const reasons = [];
+      if (buyer.localities && buyer.localities.includes(p.locality)) {
+        score += 3; reasons.push(`📍 Locality match: ${p.locality}`);
+      }
+      if (p.price >= buyer.budget_min && p.price <= buyer.budget_max) {
+        score += 2; reasons.push(`💰 Budget match: ${formatPrice(p.price, p.listing_type === 'rent')}`);
+      } else if (p.price < buyer.budget_min * 1.1 && p.price > buyer.budget_max * 0.9) {
+        score += 1; reasons.push(`💰 Close to budget`);
+      }
+      if (buyer.bhk && p.bhk === buyer.bhk) {
+        score += 2; reasons.push(`🏠 ${p.bhk}BHK match`);
+      }
+      if (buyer.area_min && p.area_sqft) {
+        const propSqft = toSqft(p.area_sqft, p.plot_unit);
+        const minSqft = toSqft(buyer.area_min, buyer.area_unit);
+        const maxSqft = toSqft(buyer.area_max, buyer.area_unit);
+        if (propSqft >= minSqft && propSqft <= maxSqft) {
+          score += 2; reasons.push(`📐 Area match: ${p.area_sqft} ${p.plot_unit}`);
+        }
+      }
+      if (buyer.must_haves) {
+        const propAttrs = [
+          p.approval, p.khata && `${p.khata} khata`, p.facing && `${p.facing} facing`,
+          p.water_source, ...(p.amenities || []), ...(p.suitable_for || []),
+          p.oc_status && 'OC certificate'
+        ].filter(Boolean).map(s => s.toString().toLowerCase());
+        const matched = buyer.must_haves.filter(mh =>
+          propAttrs.some(attr => attr.includes(mh.toLowerCase()) || mh.toLowerCase().includes(attr))
+        );
+        if (matched.length > 0) {
+          score += matched.length; reasons.push(`✓ Must-haves: ${matched.join(', ')}`);
+        }
+      }
+      return { property: p, score, reasons };
+    })
+    .filter(m => m.score > 0)
+    .sort((a, b) => b.score - a.score);
+}
+
+// ========== FILTER STATE ==========
+let propView = 'all';           // sellers | all | buyers
+let propTypeFilter = 'all';     // asset class
+let propBudgetFilter = 'all';   // budget range
+
+let buyerStatusFilter = 'active';  // active | all | closed
+let buyerTypeFilter = 'all';
+let buyerBudgetFilter = 'all';
+
+let sellerView = 'has_listings';   // has_listings | all | no_listings
+let sellerTypeFilter = 'all';
+let sellerListingStatus = 'all';   // all | available | under_negotiation
+
+// ========== HTML HELPERS ==========
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function renderPropertyCard(p) {
+  const isRent = p.listing_type === 'rent';
+  const title = p.bhk ? `${p.bhk}BHK ${getAssetClassLabel(p.asset_class)}` : getAssetClassLabel(p.asset_class);
+  const sizeStr = p.area_sqft ? `${p.area_sqft} ${p.plot_unit}` : (p.area ? `${p.area} sqft` : '');
+  return `
+    <div class="card" onclick="showPropertyDetail('${p.id}')">
+      <div class="card-type-tag">${getAssetClassLabel(p.asset_class)}</div>
+      <div class="card-header" style="padding-right:70px;">
+        <div class="card-title">${getAssetIcon(p.asset_class)} ${escapeHtml(title)}</div>
+      </div>
+      <div class="card-price" style="margin-bottom:6px;">${formatPrice(p.price, isRent)}</div>
+      <div class="card-meta">
+        <span>${icon('map-pin', 13, {cls:'ico-gold'})} ${escapeHtml(p.locality)}</span>
+        ${sizeStr ? `<span>· ${escapeHtml(sizeStr)}</span>` : ''}
+        ${p.facing ? `<span>· ${escapeHtml(p.facing)}-facing</span>` : ''}
+      </div>
+      <div class="card-tags">
+        <span class="badge badge-${p.status}">${p.status.replace(/_/g,' ')}</span>
+        ${p.visibility === 'network' ? `<span class="badge badge-network">${icon('globe', 11)} Network</span>` : `<span class="badge badge-private">${icon('lock', 11)} Private</span>`}
+        ${p.approval ? `<span class="badge badge-asset">${escapeHtml(p.approval)}</span>` : ''}
+        ${p.khata ? `<span class="badge badge-asset">${escapeHtml(p.khata)} khata</span>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderBuyerCard(b) {
+  const isRent = b.looking_for === 'rent';
+  const sizeStr = b.area_min ? `${b.area_min}–${b.area_max} ${b.area_unit}` : (b.bhk ? `${b.bhk}BHK` : '');
+  return `
+    <div class="card buyer-card" onclick="showBuyerDetail('${b.id}')">
+      <div class="card-type-tag">Buyer</div>
+      <div class="card-header" style="padding-right:50px;">
+        <div class="card-title">${getAssetIcon(b.looking_for_asset_class)} ${escapeHtml(b.name)}</div>
+      </div>
+      <div class="card-price" style="margin-bottom:6px;">${formatPrice(b.budget_min, isRent)}–${formatPrice(b.budget_max, isRent).replace('₹','')}</div>
+      <div class="card-meta">
+        <span>${getAssetClassLabel(b.looking_for_asset_class)}</span>
+        ${sizeStr ? `<span>· ${escapeHtml(sizeStr)}</span>` : ''}
+      </div>
+      <div class="card-meta" style="margin-top:4px;">
+        ${icon('map-pin', 13, {cls:'ico-gold'})} ${escapeHtml((b.localities || []).join(' · '))}
+      </div>
+      <div class="card-tags">
+        <span class="badge badge-active">${(b.timeline||'').replace(/_/g,' ')}</span>
+        ${(b.must_haves || []).slice(0,2).map(m => `<span class="badge badge-asset">${escapeHtml(m)}</span>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ========== STATS ==========
+function updateStats() {
+  const props = Storage.getProperties();
+  const buyers = Storage.getBuyers();
+  const sellers = getSellers();
+  // Market = available listings + active buyer requirements
+  document.getElementById('stat-properties').textContent =
+    props.filter(p => p.status === 'available').length +
+    buyers.filter(b => b.status === 'active').length;
+  document.getElementById('stat-buyers').textContent = buyers.filter(b => b.status === 'active').length;
+  document.getElementById('stat-sellers').textContent = sellers.length;
+}
+
+// Derive sellers from properties (group by phone)
+function getSellers() {
+  const props = Storage.getProperties();
+  const map = {};
+  props.forEach(p => {
+    if (!p.phone) return;
+    if (!map[p.phone]) map[p.phone] = { phone: p.phone, name: p.owner || 'Unknown', properties: [] };
+    map[p.phone].properties.push(p);
+  });
+  return Object.values(map);
+}
+
+function navigateToTab(screenName) {
+  const tab = document.querySelector(`.tab[data-screen="${screenName}"]`);
+  if (tab) tab.click();
+}
+
+// ========== RENDERERS ==========
+function renderProperties() {
+  const props = Storage.getProperties();
+  const buyers = Storage.getBuyers();
+  const list = document.getElementById('properties-list');
+  const items = [];
+
+  if (propView === 'all' || propView === 'sellers') {
+    let filtered = props;
+    if (propTypeFilter !== 'all') filtered = filtered.filter(p => p.asset_class === propTypeFilter);
+    if (propBudgetFilter !== 'all') filtered = filtered.filter(p => matchesBudget(p.price, propBudgetFilter));
+    filtered.forEach(p => items.push({ type: 'property', data: p }));
+  }
+
+  if (propView === 'all' || propView === 'buyers') {
+    let filtered = buyers.filter(b => b.status === 'active');
+    if (propTypeFilter !== 'all') filtered = filtered.filter(b => b.looking_for_asset_class === propTypeFilter);
+    if (propBudgetFilter !== 'all') filtered = filtered.filter(b => matchesBudget(b.budget_max, propBudgetFilter));
+    filtered.forEach(b => items.push({ type: 'buyer', data: b }));
+  }
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty"><div class="icon">${icon('building-2', 48, {cls:'ico-gold'})}</div><p>No items match these filters.</p></div>`;
+    return;
+  }
+  list.innerHTML = items.map(item => item.type === 'property' ? renderPropertyCard(item.data) : renderBuyerCard(item.data)).join('');
+}
+
+function renderBuyers() {
+  let buyers = Storage.getBuyers();
+  if (buyerStatusFilter === 'active') buyers = buyers.filter(b => b.status === 'active');
+  else if (buyerStatusFilter === 'closed') buyers = buyers.filter(b => b.status === 'closed');
+  if (buyerTypeFilter !== 'all') buyers = buyers.filter(b => b.looking_for_asset_class === buyerTypeFilter);
+  if (buyerBudgetFilter !== 'all') buyers = buyers.filter(b => matchesBudget(b.budget_max, buyerBudgetFilter));
+
+  const list = document.getElementById('buyers-list');
+  if (buyers.length === 0) {
+    list.innerHTML = `<div class="empty"><div class="icon">${icon('users', 48, {cls:'ico-gold'})}</div><p>No buyers match these filters.</p></div>`;
+    return;
+  }
+  list.innerHTML = buyers.map(b => renderBuyerCard(b)).join('');
+}
+
+function renderSellers() {
+  let sellers = getSellers();
+
+  if (sellerView === 'has_listings') {
+    sellers = sellers.filter(s => s.properties.some(p => p.status === 'available'));
+  } else if (sellerView === 'no_listings') {
+    sellers = sellers.filter(s => !s.properties.some(p => p.status === 'available'));
+  }
+  if (sellerTypeFilter !== 'all') {
+    sellers = sellers.filter(s => s.properties.some(p => p.asset_class === sellerTypeFilter));
+  }
+  if (sellerListingStatus !== 'all') {
+    sellers = sellers.filter(s => s.properties.some(p => p.status === sellerListingStatus));
+  }
+
+  sellers.sort((a, b) => b.properties.length - a.properties.length || a.name.localeCompare(b.name));
+
+  const list = document.getElementById('sellers-list');
+  if (sellers.length === 0) {
+    list.innerHTML = `<div class="empty"><div class="icon">${icon('user', 48, {cls:'ico-gold'})}</div><p>No sellers match these filters.</p></div>`;
+    return;
+  }
+  list.innerHTML = sellers.map(s => {
+    const localities = [...new Set(s.properties.map(p => p.locality))];
+    const totalValue = s.properties.filter(p => p.listing_type === 'sale').reduce((sum, p) => sum + (p.price || 0), 0);
+    const assetTypes = [...new Set(s.properties.map(p => getAssetClassLabel(p.asset_class)))];
+    return `
+      <div class="card" onclick="showSellerDetail('${escapeHtml(s.phone)}')">
+        <div class="card-header">
+          <div class="card-title">${icon('user', 16, {cls:'ico-gold'})} ${escapeHtml(s.name)}</div>
+          <div class="card-price">${s.properties.length} ${s.properties.length === 1 ? 'listing' : 'listings'}</div>
+        </div>
+        <div class="card-meta">
+          <span>${icon('map-pin', 13, {cls:'ico-gold'})} ${escapeHtml(localities.slice(0,2).join(' · '))}${localities.length > 2 ? ' +' + (localities.length-2) : ''}</span>
+        </div>
+        <div class="card-meta" style="margin-top:4px;">${icon('phone', 13, {cls:'ico-gold'})} ${escapeHtml(s.phone)}</div>
+        <div class="card-tags">
+          ${assetTypes.slice(0,3).map(a => `<span class="badge badge-asset">${escapeHtml(a)}</span>`).join('')}
+          ${totalValue > 0 ? `<span class="badge badge-available">Total: ${formatPrice(totalValue)}</span>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ========== DETAIL VIEWS ==========
+function showSellerDetail(phone) {
+  const sellers = getSellers();
+  const s = sellers.find(x => x.phone === phone);
+  if (!s) return;
+  const phoneClean = s.phone.replace(/\D/g, '');
+  document.getElementById('detail-content').innerHTML = `
+    <div class="modal-header">
+      <h3>${icon('user', 18, {cls:'ico-gold'})} Seller</h3>
+      <button class="close-btn" onclick="closeModal('modal-detail')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="detail-hero">
+      <div class="detail-hero-title">${escapeHtml(s.name)}</div>
+      <div class="detail-hero-sub">Owns ${s.properties.length} ${s.properties.length === 1 ? 'property' : 'properties'} on your platform</div>
+      <div class="card-tags" style="margin-top:8px;"><span class="badge badge-asset">${icon('phone', 11)} ${escapeHtml(s.phone)}</span></div>
+    </div>
+    <div class="detail-section">
+      <h4>Contact</h4>
+      <div class="btn-row">
+        <a href="tel:${phoneClean}" class="btn">${icon('phone', 16)} Call</a>
+        <a href="https://wa.me/${phoneClean}" class="btn btn-success" target="_blank">${icon('message-circle', 16)} WhatsApp</a>
+      </div>
+    </div>
+    <div class="detail-section">
+      <h4>Their Properties (${s.properties.length})</h4>
+      ${s.properties.map(p => {
+        const isRent = p.listing_type === 'rent';
+        const title = p.bhk ? `${p.bhk}BHK ${getAssetClassLabel(p.asset_class)}` : getAssetClassLabel(p.asset_class);
+        return `
+          <div class="card" onclick="closeModal('modal-detail'); setTimeout(() => showPropertyDetail('${p.id}'), 300);">
+            <div class="card-header">
+              <div class="card-title">${getAssetIcon(p.asset_class)} ${escapeHtml(title)}</div>
+              <div class="card-price">${formatPrice(p.price, isRent)}</div>
+            </div>
+            <div class="card-meta">${icon('map-pin', 13, {cls:'ico-gold'})} ${escapeHtml(p.locality)}</div>
+            <div class="card-tags">
+              <span class="badge badge-${p.status}">${p.status.replace(/_/g,' ')}</span>
+              <span class="badge badge-${p.visibility}">${p.visibility === 'network' ? icon('globe', 11) : icon('lock', 11)} ${p.visibility}</span>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+  openModal('modal-detail');
+}
+
+function showPropertyDetail(id) {
+  const p = Storage.getProperties().find(x => x.id === id);
+  if (!p) return;
+  const isRent = p.listing_type === 'rent';
+  const phoneClean = p.phone.replace(/\D/g, '');
+  const detailFields = [];
+  if (p.bhk) detailFields.push(['BHK', p.bhk]);
+  if (p.area) detailFields.push(['Carpet', p.area + ' sqft']);
+  if (p.super_builtup) detailFields.push(['Super B/U', p.super_builtup + ' sqft']);
+  if (p.area_sqft && p.plot_unit) detailFields.push(['Plot Area', `${p.area_sqft} ${p.plot_unit}`]);
+  if (p.dimensions) detailFields.push(['Dimensions', p.dimensions]);
+  if (p.floor) detailFields.push(['Floor', `${p.floor}/${p.total_floors || '?'}`]);
+  if (p.facing) detailFields.push(['Facing', p.facing]);
+  if (p.furnishing) detailFields.push(['Furnishing', p.furnishing]);
+  if (p.age) detailFields.push(['Age', p.age + ' yrs']);
+  if (p.approval) detailFields.push(['Approval', p.approval]);
+  if (p.khata) detailFields.push(['Khata', p.khata]);
+  if (p.title_status) detailFields.push(['Title', p.title_status]);
+  if (p.water_source) detailFields.push(['Water', p.water_source]);
+  if (p.conversion_status) detailFields.push(['Conversion', p.conversion_status]);
+  if (p.parking_ratio) detailFields.push(['Parking', p.parking_ratio]);
+  if (p.oc_status) detailFields.push(['OC', '✓ Available']);
+  if (p.cc_status) detailFields.push(['CC', '✓ Available']);
+  const title = p.bhk ? `${p.bhk}BHK ${getAssetClassLabel(p.asset_class)}` : getAssetClassLabel(p.asset_class);
+  document.getElementById('detail-content').innerHTML = `
+    <div class="modal-header">
+      <h3>${getAssetIcon(p.asset_class)} ${escapeHtml(title)}</h3>
+      <button class="close-btn" onclick="closeModal('modal-detail')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="detail-hero">
+      <div class="detail-hero-title">${icon('map-pin', 20, {cls:'ico-gold'})} ${escapeHtml(p.locality)}</div>
+      <div class="detail-hero-sub">${escapeHtml(p.address || '')}</div>
+      <div class="detail-hero-price">${formatPrice(p.price, isRent)}</div>
+      <div class="card-tags">
+        <span class="badge badge-${p.status}">${p.status.replace(/_/g,' ')}</span>
+        <span class="badge badge-${p.visibility}">${p.visibility === 'network' ? `${icon('globe', 11)} Network` : `${icon('lock', 11)} Private`}</span>
+      </div>
+    </div>
+    ${detailFields.length > 0 ? `
+      <div class="detail-section">
+        <h4>Details</h4>
+        <div class="detail-grid">
+          ${detailFields.map(([k,v]) => `<div class="detail-item"><div class="detail-item-label">${k}</div><div class="detail-item-value">${escapeHtml(v)}</div></div>`).join('')}
+        </div>
+      </div>
+    ` : ''}
+    ${p.amenities && p.amenities.length > 0 ? `
+      <div class="detail-section">
+        <h4>Amenities</h4>
+        <div class="card-tags">${p.amenities.map(a => `<span class="badge badge-asset">${escapeHtml(a)}</span>`).join('')}</div>
+      </div>
+    ` : ''}
+    ${p.notes ? `<div class="detail-section"><h4>Notes</h4><div class="detail-notes">"${escapeHtml(p.notes)}"</div></div>` : ''}
+    <div class="detail-section">
+      <h4>Owner</h4>
+      <p style="margin-bottom: 8px; font-weight:600; color:var(--text);">${escapeHtml(p.owner)}</p>
+      <div class="btn-row">
+        <a href="tel:${phoneClean}" class="btn">${icon('phone', 16)} Call</a>
+        <a href="https://wa.me/${phoneClean}" class="btn btn-success" target="_blank">${icon('message-circle', 16)} WhatsApp</a>
+      </div>
+    </div>
+  `;
+  openModal('modal-detail');
+}
+
+function showBuyerDetail(id) {
+  const b = Storage.getBuyers().find(x => x.id === id);
+  if (!b) return;
+  const properties = Storage.getProperties();
+  const matches = findMatches(b, properties);
+  const isRent = b.looking_for === 'rent';
+  const phoneClean = b.phone.replace(/\D/g, '');
+  const reqFields = [];
+  if (b.bhk) reqFields.push(['BHK', b.bhk]);
+  if (b.area_min) reqFields.push(['Area', `${b.area_min}–${b.area_max} ${b.area_unit}`]);
+  if (b.rate_min) reqFields.push(['Rate', `₹${b.rate_min}-${b.rate_max} ${b.rate_unit}`]);
+  reqFields.push(['Budget', `${formatPrice(b.budget_min, isRent)}–${formatPrice(b.budget_max, isRent).replace('₹','')}`]);
+  reqFields.push(['Timeline', b.timeline.replace(/_/g,' ')]);
+  document.getElementById('detail-content').innerHTML = `
+    <div class="modal-header">
+      <h3>${getAssetIcon(b.looking_for_asset_class)} ${escapeHtml(b.name)}</h3>
+      <button class="close-btn" onclick="closeModal('modal-detail')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="detail-hero">
+      <div class="detail-hero-title">${escapeHtml(b.name)}</div>
+      <div class="detail-hero-sub">Looking for ${getAssetClassLabel(b.looking_for_asset_class).toLowerCase()} (${b.looking_for})</div>
+      <div class="card-tags" style="margin-top: 8px;">
+        <span class="badge badge-active">${b.status}</span>
+        <span class="badge badge-asset">${b.timeline.replace(/_/g,' ')}</span>
+      </div>
+    </div>
+    <div class="detail-section">
+      <h4>Requirements</h4>
+      <div class="detail-grid">
+        ${reqFields.map(([k,v]) => `<div class="detail-item"><div class="detail-item-label">${k}</div><div class="detail-item-value">${escapeHtml(v)}</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="detail-section">
+      <h4>Preferred Localities</h4>
+      <div class="card-tags">${(b.localities || []).map(l => `<span class="badge badge-asset">${icon('map-pin', 11)} ${escapeHtml(l)}</span>`).join('')}</div>
+    </div>
+    ${b.must_haves && b.must_haves.length > 0 ? `
+      <div class="detail-section">
+        <h4>Must-haves</h4>
+        <div class="card-tags">${b.must_haves.map(m => `<span class="badge badge-asset">${icon('check', 11)} ${escapeHtml(m)}</span>`).join('')}</div>
+      </div>
+    ` : ''}
+    ${b.notes ? `<div class="detail-section"><h4>Notes</h4><div class="detail-notes">"${escapeHtml(b.notes)}"</div></div>` : ''}
+    <div class="detail-section">
+      <h4 style="display:flex; align-items:center; gap:6px;">${icon('target', 14, {cls:'ico-gold'})} Matching properties (${matches.length})</h4>
+      ${matches.length === 0
+        ? '<div class="empty" style="padding: 20px;"><p>No matching properties yet.</p></div>'
+        : matches.map(m => `
+          <div class="match-card" onclick="closeModal('modal-detail'); setTimeout(() => showPropertyDetail('${m.property.id}'), 300);">
+            <div class="card-header">
+              <div class="card-title">${getAssetIcon(m.property.asset_class)} ${escapeHtml(m.property.locality)}</div>
+              <div class="match-score-badge">Score: ${m.score}</div>
+            </div>
+            <div class="card-meta"><strong style="color:var(--gold)">${formatPrice(m.property.price, m.property.listing_type === 'rent')}</strong> · ${escapeHtml(m.property.owner)}</div>
+            <ul class="match-reasons">${m.reasons.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
+          </div>
+        `).join('')
+      }
+    </div>
+    <div class="detail-section">
+      <h4>Contact buyer</h4>
+      <div class="btn-row">
+        <a href="tel:${phoneClean}" class="btn">${icon('phone', 16)} Call</a>
+        <a href="https://wa.me/${phoneClean}" class="btn btn-success" target="_blank">${icon('message-circle', 16)} WhatsApp</a>
+      </div>
+    </div>
+  `;
+  openModal('modal-detail');
+}
+
+// ========== UNIFIED ADD FORM ==========
+function openAddEntry() {
+  document.getElementById('form-content').innerHTML = renderEntryForm();
+  openModal('modal-form');
+  bindEntryFormEvents();
+}
+
+function renderEntryForm() {
+  return `
+    <div class="modal-header">
+      <h3>${icon('plus', 18, {cls:'ico-gold'})} Add New Entry</h3>
+      <button class="close-btn" onclick="closeModal('modal-form')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <form id="entry-form">
+      <div style="background: rgba(120,150,200,0.08); border:1px solid rgba(120,150,200,0.20); border-radius:8px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:var(--text-muted); line-height:1.5;">
+        Only fields marked <span style="color:#E58A8A;">*</span> are mandatory. Everything else is optional — fill what you have, the rest can be added later.
+      </div>
+
+      <div class="field">
+        <label>This is for</label>
+        <div class="view-toggle" id="role-toggle">
+          <button type="button" class="view-pill active" data-role="seller">Seller's Listing</button>
+          <button type="button" class="view-pill" data-role="buyer">Buyer's Wishlist</button>
+        </div>
+      </div>
+
+      <div class="field-row-equal">
+        <div class="field">
+          <label>Asset Class <span style="color:#E58A8A;">*</span></label>
+          <select id="ef-asset-class" required>
+            <option value="apartment">Apartment</option>
+            <option value="independent_house">Independent House</option>
+            <option value="villa">Villa</option>
+            <option value="plot">Plot</option>
+            <option value="agricultural_land">Agricultural Land</option>
+            <option value="commercial">Commercial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="ef-listing-type-label">Listing Type <span style="color:#E58A8A;">*</span></label>
+          <select id="ef-listing-type" required>
+            <option value="sale">Sale</option>
+            <option value="rent">Rent</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field"><label id="ef-name-label">Owner Name</label><input id="ef-name" type="text" placeholder="e.g. Mr Sharma"></div>
+      <div class="field"><label id="ef-phone-label">Owner Phone <span style="color:#E58A8A;">*</span></label><input id="ef-phone" type="tel" placeholder="+91..." required></div>
+
+      <div class="field">
+        <label id="ef-locality-label">Locality</label>
+        <input id="ef-locality" type="text" placeholder="e.g. HSR Layout">
+        <div id="ef-locality-help" style="font-size:11px; color:var(--text-muted); margin-top:6px; display:none;">Comma-separated list of preferred localities</div>
+      </div>
+
+      <div class="field" id="ef-address-wrap">
+        <label>Address</label>
+        <input id="ef-address" type="text" placeholder="Full address">
+      </div>
+
+      <div class="field" id="ef-price-seller-wrap">
+        <label>Price (₹)</label>
+        <input id="ef-price" type="number" placeholder="e.g. 4500000">
+      </div>
+      <div id="ef-price-buyer-wrap" style="display:none;">
+        <div class="field-row-equal">
+          <div class="field"><label>Budget min (₹)</label><input id="ef-budget-min" type="number" placeholder="e.g. 5000000"></div>
+          <div class="field"><label>Budget max (₹)</label><input id="ef-budget-max" type="number" placeholder="e.g. 8000000"></div>
+        </div>
+      </div>
+
+      <div id="ef-residential-fields">
+        <div class="field-row-equal">
+          <div class="field">
+            <label>BHK</label>
+            <select id="ef-bhk">
+              <option value="">—</option>
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5+</option>
+            </select>
+          </div>
+          <div class="field" id="ef-carpet-wrap">
+            <label>Carpet area (sqft)</label>
+            <input id="ef-carpet" type="number" placeholder="e.g. 1450">
+          </div>
+        </div>
+        <div class="field" id="ef-furnishing-wrap">
+          <label>Furnishing</label>
+          <select id="ef-furnishing">
+            <option value="">—</option><option value="unfurnished">Unfurnished</option><option value="semi">Semi-furnished</option><option value="fully">Fully furnished</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="ef-land-fields" style="display:none;">
+        <div class="field-row">
+          <div class="field"><label id="ef-area-label">Plot Area</label><input id="ef-area" type="number" placeholder="e.g. 1200"></div>
+          <div class="field" id="ef-area-max-wrap" style="display:none;"><label>Max Area</label><input id="ef-area-max" type="number" placeholder="e.g. 3600"></div>
+          <div class="field">
+            <label>Unit</label>
+            <select id="ef-area-unit">
+              <option value="sqft">sqft</option><option value="sqyd">sqyd</option><option value="cents">cents</option><option value="gunta">gunta</option><option value="acres">acres</option><option value="ground">ground</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row-equal">
+          <div class="field">
+            <label>Approval</label>
+            <select id="ef-approval">
+              <option value="">—</option><option value="DTCP">DTCP</option><option value="BMRDA">BMRDA</option><option value="RERA">RERA</option><option value="gram_panchayat">Gram Panchayat</option><option value="unapproved">Unapproved</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Khata</label>
+            <select id="ef-khata">
+              <option value="">—</option><option value="A">A</option><option value="B">B</option><option value="E">E</option><option value="NA">NA</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Facing</label>
+        <select id="ef-facing">
+          <option value="">—</option><option value="E">East</option><option value="W">West</option><option value="N">North</option><option value="S">South</option><option value="NE">North-East</option><option value="NW">North-West</option><option value="SE">South-East</option><option value="SW">South-West</option>
+        </select>
+      </div>
+
+      <div class="field" id="ef-must-haves-wrap" style="display:none;">
+        <label>Must-haves (comma-separated)</label>
+        <input id="ef-must-haves" type="text" placeholder="e.g. parking, DTCP approved, East facing">
+      </div>
+
+      <div class="field" id="ef-timeline-wrap" style="display:none;">
+        <label>Timeline</label>
+        <select id="ef-timeline">
+          <option value="immediate">Immediate</option><option value="1_month">Within 1 month</option><option value="3_months">Within 3 months</option><option value="flexible">Flexible</option>
+        </select>
+      </div>
+
+      <div class="field" id="ef-visibility-wrap">
+        <label>Visibility</label>
+        <select id="ef-visibility">
+          <option value="private">🔒 Private (only me)</option>
+          <option value="network">🌐 Network (other agents can see)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label id="ef-notes-label">Notes</label>
+        <textarea id="ef-notes" rows="3" placeholder="What makes this property special?"></textarea>
+      </div>
+
+      <button type="submit" class="btn" id="ef-submit">Save Listing</button>
+    </form>
+  `;
+}
+
+function bindEntryFormEvents() {
+  let role = 'seller';
+  const assetSelect = document.getElementById('ef-asset-class');
+
+  document.querySelectorAll('#role-toggle .view-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#role-toggle .view-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      role = pill.dataset.role;
+      updateRoleUI();
+    });
+  });
+
+  assetSelect.addEventListener('change', updateAssetClassUI);
+
+  function updateRoleUI() {
+    const isSeller = role === 'seller';
+    document.getElementById('ef-name-label').textContent = isSeller ? 'Owner Name' : 'Buyer Name';
+    document.getElementById('ef-name').placeholder = isSeller ? 'e.g. Mr Sharma' : "Buyer's name";
+    document.getElementById('ef-phone-label').textContent = isSeller ? 'Owner Phone' : 'Buyer Phone';
+    document.getElementById('ef-locality-label').textContent = isSeller ? 'Locality' : 'Preferred Localities';
+    document.getElementById('ef-locality').placeholder = isSeller ? 'e.g. HSR Layout' : 'e.g. HSR Layout, BTM, Koramangala';
+    document.getElementById('ef-locality-help').style.display = isSeller ? 'none' : 'block';
+    document.getElementById('ef-address-wrap').style.display = isSeller ? 'block' : 'none';
+    document.getElementById('ef-price-seller-wrap').style.display = isSeller ? 'block' : 'none';
+    document.getElementById('ef-price-buyer-wrap').style.display = isSeller ? 'none' : 'block';
+    document.getElementById('ef-must-haves-wrap').style.display = isSeller ? 'none' : 'block';
+    document.getElementById('ef-timeline-wrap').style.display = isSeller ? 'none' : 'block';
+    document.getElementById('ef-visibility-wrap').style.display = isSeller ? 'block' : 'none';
+    document.getElementById('ef-listing-type-label').textContent = isSeller ? 'Listing Type' : 'Looking To';
+    document.getElementById('ef-listing-type').options[0].textContent = isSeller ? 'Sale' : 'Buy';
+    document.getElementById('ef-notes-label').textContent = isSeller ? 'Notes' : 'Notes about buyer';
+    document.getElementById('ef-notes').placeholder = isSeller ? 'What makes this property special?' : 'Anything specific about this buyer?';
+    document.getElementById('ef-submit').textContent = isSeller ? 'Save Listing' : 'Save Buyer';
+    document.getElementById('ef-price').required = false;
+    document.getElementById('ef-budget-min').required = false;
+    document.getElementById('ef-budget-max').required = false;
+    updateAssetClassUI();
+  }
+
+  function updateAssetClassUI() {
+    const isLand = ['plot','agricultural_land'].includes(assetSelect.value);
+    const isSeller = role === 'seller';
+    document.getElementById('ef-residential-fields').style.display = isLand ? 'none' : 'block';
+    document.getElementById('ef-land-fields').style.display = isLand ? 'block' : 'none';
+    if (!isLand) {
+      document.getElementById('ef-carpet-wrap').style.display = isSeller ? 'block' : 'none';
+      document.getElementById('ef-furnishing-wrap').style.display = isSeller ? 'block' : 'none';
+    }
+    if (isLand) {
+      document.getElementById('ef-area-max-wrap').style.display = isSeller ? 'none' : 'block';
+      document.getElementById('ef-area-label').textContent = isSeller ? 'Plot Area' : 'Min Area';
+    }
+  }
+
+  updateRoleUI();
+
+  document.getElementById('entry-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (role === 'seller') saveAsSeller();
+    else saveAsBuyer();
+  });
+}
+
+function saveAsSeller() {
+  const newProp = {
+    id: 'p' + Date.now(),
+    asset_class: document.getElementById('ef-asset-class').value,
+    listing_type: document.getElementById('ef-listing-type').value,
+    owner: document.getElementById('ef-name').value,
+    phone: document.getElementById('ef-phone').value,
+    locality: document.getElementById('ef-locality').value,
+    address: document.getElementById('ef-address').value,
+    price: parseInt(document.getElementById('ef-price').value),
+    bhk: parseInt(document.getElementById('ef-bhk').value) || null,
+    area: parseInt(document.getElementById('ef-carpet').value) || null,
+    furnishing: document.getElementById('ef-furnishing').value || null,
+    area_sqft: parseFloat(document.getElementById('ef-area').value) || null,
+    plot_unit: document.getElementById('ef-area-unit').value || null,
+    approval: document.getElementById('ef-approval').value || null,
+    khata: document.getElementById('ef-khata').value || null,
+    facing: document.getElementById('ef-facing').value || null,
+    visibility: document.getElementById('ef-visibility').value,
+    notes: document.getElementById('ef-notes').value,
+    status: 'available'
+  };
+  const props = Storage.getProperties();
+  props.unshift(newProp);
+  Storage.saveProperties(props);
+  closeModal('modal-form');
+  renderProperties();
+  updateStats();
+  showToast('Listing added!');
+}
+
+function saveAsBuyer() {
+  const areaMin = parseFloat(document.getElementById('ef-area').value) || null;
+  const areaMaxRaw = parseFloat(document.getElementById('ef-area-max').value);
+  const areaMax = isFinite(areaMaxRaw) ? areaMaxRaw : areaMin;
+  const newBuyer = {
+    id: 'b' + Date.now(),
+    name: document.getElementById('ef-name').value,
+    phone: document.getElementById('ef-phone').value,
+    looking_for_asset_class: document.getElementById('ef-asset-class').value,
+    looking_for: document.getElementById('ef-listing-type').value,
+    bhk: parseInt(document.getElementById('ef-bhk').value) || null,
+    area_min: areaMin,
+    area_max: areaMax,
+    area_unit: document.getElementById('ef-area-unit').value || null,
+    budget_min: parseInt(document.getElementById('ef-budget-min').value),
+    budget_max: parseInt(document.getElementById('ef-budget-max').value),
+    localities: document.getElementById('ef-locality').value.split(',').map(s => s.trim()).filter(Boolean),
+    must_haves: document.getElementById('ef-must-haves').value.split(',').map(s => s.trim()).filter(Boolean),
+    timeline: document.getElementById('ef-timeline').value,
+    status: 'active',
+    notes: document.getElementById('ef-notes').value
+  };
+  const buyers = Storage.getBuyers();
+  buyers.unshift(newBuyer);
+  Storage.saveBuyers(buyers);
+  closeModal('modal-form');
+  renderBuyers();
+  updateStats();
+  showToast('Buyer added!');
+}
+
+// ========== TOAST ==========
+function showToast(msg) {
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position:fixed; bottom:100px; left:50%; transform:translateX(-50%);
+    background:var(--gold); color:var(--bg); padding:12px 24px;
+    border-radius:24px; font-weight:700; font-size:14px;
+    box-shadow:0 4px 20px rgba(184,137,62,0.5); z-index:200;
+    animation:slideUp 0.3s; letter-spacing:0.2px;
+  `;
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2400);
+}
+
+// ========== MODAL ==========
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ========== TABS ==========
+document.querySelectorAll('.tab[data-screen]').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + tab.dataset.screen).classList.add('active');
+    if (tab.dataset.screen === 'properties') renderProperties();
+    if (tab.dataset.screen === 'buyers') renderBuyers();
+    if (tab.dataset.screen === 'sellers') renderSellers();
+    window.scrollTo(0, 0);
+  });
+});
+document.getElementById('add-btn').addEventListener('click', () => openAddEntry());
+
+// ========== FILTER EVENT LISTENERS ==========
+
+// Properties: view toggle
+document.querySelectorAll('#property-view-toggle .view-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#property-view-toggle .view-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    propView = pill.dataset.view;
+    renderProperties();
+  });
+});
+
+// Properties: type filter
+document.querySelectorAll('#property-type-filter .filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#property-type-filter .filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    propTypeFilter = chip.dataset.filter;
+    renderProperties();
+  });
+});
+
+// Properties: budget filter
+document.querySelectorAll('#property-budget-filter .filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#property-budget-filter .filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    propBudgetFilter = chip.dataset.budget;
+    renderProperties();
+  });
+});
+
+// Buyers: status toggle
+document.querySelectorAll('#buyer-status-toggle .view-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#buyer-status-toggle .view-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    buyerStatusFilter = pill.dataset.bstatus;
+    renderBuyers();
+  });
+});
+
+// Buyers: type filter
+document.querySelectorAll('#buyer-type-filter .filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#buyer-type-filter .filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    buyerTypeFilter = chip.dataset.filter;
+    renderBuyers();
+  });
+});
+
+// Buyers: budget filter
+document.querySelectorAll('#buyer-budget-filter .filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#buyer-budget-filter .filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    buyerBudgetFilter = chip.dataset.budget;
+    renderBuyers();
+  });
+});
+
+// Sellers: view toggle
+document.querySelectorAll('#seller-view-toggle .view-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#seller-view-toggle .view-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    sellerView = pill.dataset.sview;
+    renderSellers();
+  });
+});
+
+// Sellers: type filter
+document.querySelectorAll('#seller-type-filter .filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#seller-type-filter .filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    sellerTypeFilter = chip.dataset.filter;
+    renderSellers();
+  });
+});
+
+// Sellers: listing status filter
+document.querySelectorAll('#seller-listing-status-filter .filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#seller-listing-status-filter .filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    sellerListingStatus = chip.dataset.lstatus;
+    renderSellers();
+  });
+});
+
+// ========== PLAYBOOK ICONS ==========
+const PLAYBOOK_ICONS = ['trending-up', 'building-2', 'users', 'user', 'plus', 'target', 'globe'];
+PLAYBOOK_ICONS.forEach((name, i) => {
+  const iconEl = document.getElementById('pb-i-' + (i + 1));
+  const chevEl = document.getElementById('pb-c-' + (i + 1));
+  if (iconEl) iconEl.innerHTML = icon(name, 20);
+  if (chevEl) chevEl.innerHTML = icon('chevron-right', 18);
+});
+
+// ========== INIT ==========
+updateStats();
+renderProperties();
+renderBuyers();
+</script>
+</body>
+</html>
